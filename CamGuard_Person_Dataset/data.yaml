@@ -1,0 +1,15 @@
+
+path: "C:/Users/Flora Elysse Busa/OneDrive/Desktop/Learning Materials/CSC 126/FINAL PROJECT MATERIAL/CamGuard_Person_Dataset"
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ['Person']
+
+roboflow:
+  workspace: people-detection-qnzez
+  project: people-detection-kpqn3
+  version: 6
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/people-detection-qnzez/people-detection-kpqn3/dataset/6
