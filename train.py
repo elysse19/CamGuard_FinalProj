@@ -4,22 +4,22 @@ from ultralytics import YOLO
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
-DATASET_DIR = Path(
-    r"C:\Users\Flora Elysse Busa\OneDrive\Desktop\Learning Materials"
-    r"\CSC 126\FINAL PROJECT MATERIAL\CamGuard_Person_Dataset"
-)
-DATA_YAML = DATASET_DIR / "data.yaml"
+DATA_YAML = PROJECT_DIR / "CamGuard_Person_Dataset" / "data.yaml"
 OUTPUT_DIR = PROJECT_DIR / "training_results"
 
 
 def main():
     if not DATA_YAML.is_file():
-        raise FileNotFoundError(f"Dataset configuration not found: {DATA_YAML}")
+        raise FileNotFoundError(
+            f"Dataset YAML not found: {DATA_YAML}. "
+            "Ensure CamGuard_Person_Dataset/data.yaml is inside the project folder."
+        )
 
     model = YOLO("yolov8n.pt")
     model.train(
         data=str(DATA_YAML),
         epochs=20,
+        imgsz=640,
         device="cpu",
         workers=0,
         project=str(OUTPUT_DIR),
