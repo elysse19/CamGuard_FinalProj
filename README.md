@@ -77,7 +77,8 @@ The project uses the publicly available **People Detection Dataset** from Robofl
 - **Dataset:** People Detection Dataset
 - **Workspace:** people-detection-qnzez
 - **Project:** people-detection-kpqn3
-- **Dataset Version:** 6
+- **Dataset Version:** 6 (`2023-04-26 5:30pm`)
+- **Exported:** December 11, 2023 at 5:10 PM GMT (via Roboflow)
 - **Format:** YOLOv8
 - **License:** CC BY 4.0
 - **Classes:** 1 (`Person`)
@@ -97,6 +98,31 @@ The dataset contains images and corresponding bounding-box annotations organized
 **Dataset Source:**  
 https://universe.roboflow.com/people-detection-qnzez/people-detection-kpqn3/dataset/6
 
+### Preprocessing & Augmentation
+
+From `README.roboflow.txt`:
+
+- **Preprocessing (applied to each image):**
+  - Auto-orientation of pixel data (with EXIF-orientation stripping)
+  - Resize to `640x640` (Stretch)
+- **Augmentation (1 version created per source image):**
+  - Salt and pepper noise applied to 5% of pixels
+
+### Dataset Structure & Annotation Format
+
+Inside `CamGuard_Person_Dataset/`:
+
+- `train/`, `valid/`, and `test/` — each split contains `images/` and `labels/` subfolders
+- `data.yaml` — dataset configuration mapping class `0` to `Person`
+- `README.dataset.txt` — dataset source and license documentation
+- `README.roboflow.txt` — export details, preprocessing, and augmentation documentation
+
+Each label `.txt` file uses YOLOv8 format with coordinates normalized from `0` to `1`:
+
+`class_id x_center y_center width height`
+
+For example, a single line from a training label file reads `0 0.51328125 0.5 0.49375 1`, indicating class `0` (`Person`) centered horizontally at `0.513` and vertically at `0.5`, spanning `0.494` of the image width and `1.0` of the image height.
+
 ## 7. Model Training Configuration
 
 The YOLOv8 Nano model was trained using Google Colab with GPU acceleration.
@@ -113,6 +139,15 @@ The YOLOv8 Nano model was trained using Google Colab with GPU acceleration.
 | Number of Classes | 1 – Person |
 
 The best-performing trained model was saved as `best.pt` and copied into the CamGuard project under `models/`.
+
+### Local Training Script (`train.py`)
+
+While the final model was trained on Google Colab (Tesla T4 GPU), the repository also includes `train.py` configured for local Windows/CPU execution:
+
+- Checks that `CamGuard_Person_Dataset/data.yaml` exists before starting (`FileNotFoundError` if missing)
+- Loads pretrained weights from `yolov8n.pt`
+- Runs `model.train()` with `epochs=20`, `imgsz=640`, `device="cpu"`, `workers=0` (for Windows compatibility), `save=True`, and `plots=True`
+- Saves outputs to `training_results/yolov8n_person_20epochs`
 
 ## 8. Model Evaluation Results
 
